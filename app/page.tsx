@@ -11,6 +11,7 @@ import Faq from "@/components/Faq";
 import Closing from "@/components/Closing";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import { homeJsonLd } from "@/lib/jsonld";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 export default function Page() {
@@ -32,6 +33,11 @@ export default function Page() {
       <Footer />
       <FloatingWhatsApp />
       <Reveal />
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
     </>
   );
 }

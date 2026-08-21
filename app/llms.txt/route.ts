@@ -1,3 +1,4 @@
+import { services, servicesIndex } from "@/lib/services";
 import { ai, closing, company, contact, faq, growth, platform, prerequisite, pricing, privacy, site, steps } from "@/lib/content";
 
 /** Statik üretilir; sitemap gibi derleme anında dosyaya dönüşür. */
@@ -56,6 +57,10 @@ export function GET() {
     "",
     "## Sayfalar",
     `- ${site.url}/ — tanıtım, özellikler, fiyatlar, SSS`,
+    `- ${site.url}/${servicesIndex.slug} — tüm hizmetler`,
+    ...services.map(
+      (s) => `- ${site.url}/${servicesIndex.slug}/${s.slug} — ${s.navLabel}: ${s.metaDescription}`,
+    ),
     `- ${site.url}/${privacy.slug} — ${privacy.title}`,
     "",
     "## Notlar",

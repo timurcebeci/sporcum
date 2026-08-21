@@ -1,5 +1,6 @@
 import Logo, { LogoMark } from "./Logo";
 import { company, contact, footer, nav, privacy, site, waMessages } from "@/lib/content";
+import { services, servicesIndex } from "@/lib/services";
 import WhatsAppCTA from "./WhatsAppCTA";
 import { Icon, IconMail } from "./Icons";
 
@@ -11,7 +12,7 @@ export default function Footer() {
         className="pointer-events-none absolute -right-20 -top-24 text-green-700/[0.045]"
       />
       <div className="container-x relative py-14">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <a
               href="#top"
@@ -24,6 +25,24 @@ export default function Footer() {
               {footer.tagline}
             </p>
           </div>
+
+          <nav aria-label="Hizmetler">
+            <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-green-700">
+              {footer.servicesTitle}
+            </h2>
+            <ul className="flex flex-col gap-2.5">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <a
+                    href={`/${servicesIndex.slug}/${s.slug}`}
+                    className="link-underline text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
+                  >
+                    {s.navLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <nav aria-label="Alt menü">
             <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-green-700">

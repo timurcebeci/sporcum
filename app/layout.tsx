@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/content";
-import { allJsonLd } from "@/lib/jsonld";
+import { siteJsonLd } from "@/lib/jsonld";
 import Analytics from "@/components/Analytics";
 
 const manrope = Manrope({
@@ -83,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(allJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         <Analytics />
       </body>

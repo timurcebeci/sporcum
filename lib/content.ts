@@ -59,6 +59,7 @@ export const company = {
 } as const;
 
 export const nav = [
+  { label: "Hizmetler", href: "/hizmetler" },
   { label: "Platform", href: "/#platform" },
   { label: "Yapay Zeka", href: "/#yapay-zeka" },
   { label: "Dijital Büyüme", href: "/#dijital-buyume" },
@@ -439,6 +440,7 @@ export const footer = {
   tagline: "Spor okulları ve kulüpler için yapay zeka destekli yönetim platformu.",
   copyright: `© ${new Date().getFullYear()} Sporcum. Tüm hakları saklıdır.`,
   linksTitle: "Bölümler",
+  servicesTitle: "Hizmetler",
   contactTitle: "İletişim",
   companyTitle: "Şirket",
   privacyLabel: "Gizlilik ve KVKK",

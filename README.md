@@ -56,6 +56,7 @@ yalnızca burayı düzenlemeniz yeterli.
 | İletişim bilgileri (e-posta, WhatsApp numarası, Instagram) | `contact` |
 | Şirket bilgileri (unvan, VKN, vergi dairesi, adres) | `company` |
 | Gizlilik / KVKK metni ve güncelleme tarihi | `privacy` |
+| Hizmet sayfalarının tüm içeriği | [lib/services.ts](lib/services.ts) |
 | Meta başlık / açıklama | `site.title`, `site.description`, `site.longDescription` |
 | WhatsApp mesaj şablonları | `waMessages` |
 | Menü bağlantıları | `nav` |
@@ -203,6 +204,27 @@ lib/
   content.ts            TÜM metinler ve fiyatlar
   jsonld.ts             Organization, SoftwareApplication, FAQPage şemaları
 ```
+
+### Hizmet sayfaları
+
+`/hizmetler` bir hub, altındaki altı sayfa tek bir dinamik route ile üretilir
+([app/hizmetler/[slug]/page.tsx](app/hizmetler/[slug]/page.tsx)). İçerik
+[lib/services.ts](lib/services.ts) içindeki `services` dizisinden gelir;
+yeni hizmet eklemek için diziye bir kayıt eklemek yeterli — sayfa, sitemap,
+footer bağlantısı ve llms.txt kendiliğinden güncellenir.
+
+Slug'lar arama davranışına göre seçildi (ör. `spor-okulu-yonetim-programi`,
+`spor-kulubu-web-sitesi`). **Slug değiştirmeyin** — sayfa indekslendikten
+sonra değişirse yönlendirme gerekir.
+
+Fiyatlar bu dosyada tekrar yazılmaz; `priceKey` alanı üzerinden
+[components/ServicePrice.tsx](components/ServicePrice.tsx) `content.ts`'teki
+`pricing` nesnesinden okur. Aynı şekilde platform modülleri ve asistan
+kanalları da `content.ts`'ten gelir (`features.items` boş bırakıldığında).
+
+**JSON-LD dağılımı:** `Organization` ve `SoftwareApplication` her sayfada
+(layout'tan), `FAQPage` yalnızca ana sayfada ve hizmet sayfalarında kendi
+soruları ile basılır. Aynı URL'de iki `FAQPage` bulunmamalıdır.
 
 ### llms.txt
 

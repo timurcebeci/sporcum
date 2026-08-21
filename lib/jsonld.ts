@@ -144,4 +144,9 @@ export const faqLd = {
   })),
 };
 
-export const allJsonLd = [organizationLd, softwareApplicationLd, faqLd];
+/** Her sayfada basılır — site geneli varlıklar. */
+export const siteJsonLd = [organizationLd, softwareApplicationLd];
+
+/** Yalnızca ana sayfada basılır. Hizmet sayfalarının kendi FAQPage şeması var;
+ *  aynı URL'de iki FAQPage bulunmamalı. */
+export const homeJsonLd = [faqLd];
