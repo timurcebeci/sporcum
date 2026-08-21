@@ -1,0 +1,78 @@
+import Logo, { LogoMark } from "./Logo";
+import { contact, footer, nav, site, waMessages } from "@/lib/content";
+import { whatsappHref } from "./WhatsAppCTA";
+
+export default function Footer() {
+  return (
+    <footer className="relative overflow-hidden border-t border-line bg-cream">
+      <LogoMark
+        size={340}
+        className="pointer-events-none absolute -right-20 -top-24 text-green-700/[0.045]"
+      />
+      <div className="container-x relative py-14">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <a
+              href="#top"
+              className="inline-block text-green-800"
+              aria-label="Sporcum — sayfa başı"
+            >
+              <Logo size={32} />
+            </a>
+            <p className="mt-4 max-w-[38ch] text-[0.92rem] leading-relaxed text-muted-strong">
+              {footer.tagline}
+            </p>
+          </div>
+
+          <nav aria-label="Alt menü">
+            <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-green-700">
+              {footer.linksTitle}
+            </h2>
+            <ul className="flex flex-col gap-2.5">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="link-underline text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-green-700">
+              {footer.contactTitle}
+            </h2>
+            <address className="flex flex-col gap-2.5 not-italic">
+              <span className="text-[0.94rem] text-text/80">
+                {contact.personName} — {contact.personRole}
+              </span>
+              <a
+                href={`mailto:${contact.email}`}
+                className="link-underline w-fit text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
+              >
+                {contact.email}
+              </a>
+              <a
+                href={whatsappHref(waMessages.header)}
+                target="_blank"
+                rel="noopener"
+                className="link-underline w-fit text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
+              >
+                {contact.whatsappLabel}
+              </a>
+            </address>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[0.86rem] text-muted-strong">{footer.copyright}</p>
+          <p className="text-[0.86rem] text-muted-strong">{site.domain}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

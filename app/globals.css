@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Marka renkleri.
+     Tek kaynak RGB kanallarıdır; hex karşılığı yorumda yazar. Tailwind'in
+     opaklık değiştiricileri (bg-cream/45, text-cream/72 gibi) ancak kanal
+     biçimiyle çalıştığı için palet böyle tanımlanır. Adlandırılmış
+     değişkenler (--green-900, --cream ...) kanallardan türetilir. */
+  --green-900-rgb: 4 55 44;
+  --green-800-rgb: 6 84 67;
+  --green-700-rgb: 10 107 85;
+  --green-600-rgb: 14 130 104;
+  --green-400-rgb: 53 199 158;
+  --green-50-rgb: 232 245 240;
+  --cream-rgb: 247 243 232;
+  --bg-rgb: 241 238 228;
+  --paper-rgb: 255 255 255;
+  --text-rgb: 19 34 30;
+  --muted-rgb: 110 123 118;
+  --line-rgb: 231 227 214;
+
+  --green-900: rgb(var(--green-900-rgb)); /* #04372C */
+  --green-800: rgb(var(--green-800-rgb)); /* #065443 */
+  --green-700: rgb(var(--green-700-rgb)); /* #0A6B55 */
+  --green-600: rgb(var(--green-600-rgb)); /* #0E8268 */
+  --green-400: rgb(var(--green-400-rgb)); /* #35C79E */
+  --green-50: rgb(var(--green-50-rgb));   /* #E8F5F0 */
+  --cream: rgb(var(--cream-rgb));         /* #F7F3E8 */
+  --bg: rgb(var(--bg-rgb));               /* #F1EEE4 */
+  --paper: rgb(var(--paper-rgb));         /* #FFFFFF */
+  --text: rgb(var(--text-rgb));           /* #13221E */
+  --muted: rgb(var(--muted-rgb));         /* #6E7B76 */
+  --line: rgb(var(--line-rgb));           /* #E7E3D6 */
+
+  /* Marka grisinin bir tık koyu, WCAG AA geçen türevi.
+     Gövde metinlerinde bunu kullanıyoruz; --muted marka tokenı olarak durur. */
+  --muted-strong-rgb: 98 110 105;
+  --muted-strong: rgb(var(--muted-strong-rgb)); /* #626E69 */
+
+  --header-h: 68px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--green-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--green-400);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 32px;
+    }
+  }
+
+  .section {
+    padding-block: 72px;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 104px;
+    }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* JS kapalıysa içerik görünür kalsın */
+  .no-js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .link-underline {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 260ms ease;
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

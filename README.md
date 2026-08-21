@@ -1,0 +1,205 @@
+# Sporcum — sporcum.app
+
+Spor okulları ve kulüpler için yapay zeka destekli yönetim platformunun tek sayfalık
+tanıtım sitesi. Next.js (App Router) + TypeScript + Tailwind. Tüm dönüşüm WhatsApp
+üzerinden yürür — sitede form yoktur.
+
+---
+
+## Çalıştırma
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Site `http://localhost:3000` adresinde açılır.
+
+Üretim derlemesi:
+
+```bash
+npm run build
+```
+
+Derlenmiş sürümü yerelde çalıştırmak için:
+
+```bash
+npm run start
+```
+
+> `npm run dev` ile `npm run build` aynı `.next` klasörünü kullanır. Dev sunucusu
+> açıkken build alırsanız dev sunucusunun stilleri 404 vermeye başlar; bu durumda
+> dev sunucusunu yeniden başlatın.
+
+---
+
+## İçerik ve fiyat güncelleme
+
+**Sitedeki tüm metinler ve fiyatlar tek dosyada:** [`lib/content.ts`](lib/content.ts)
+
+Bileşenlerin hiçbirinde sabit metin yoktur; hepsi bu dosyadan okunur. Fiyat değişince
+yalnızca burayı düzenlemeniz yeterli.
+
+| Ne değişecek | `lib/content.ts` içindeki yer |
+|---|---|
+| Platform fiyatları (1 ve 2 yıllık) | `pricing.platform.plans` |
+| Yapay zeka asistanı fiyatı | `pricing.assistant.price` |
+| Web sitesi fiyatı ve kapsam listesi | `pricing.website` |
+| SEO / GEO / paket fiyatları | `pricing.seoGeo.cards` |
+| Kreatif prodüksiyon ve Meta reklam fiyatı | `pricing.services` |
+| KDV satırı | `pricing.footnoteStrong` + `pricing.footnoteRest` |
+| Ön koşul metni | `prerequisite.lines` |
+| SSS soru ve cevapları | `faq.items` |
+| İletişim bilgileri (kişi, e-posta, WhatsApp numarası) | `contact` |
+| WhatsApp mesaj şablonları | `waMessages` |
+| Menü bağlantıları | `nav` |
+
+**Önemli:** `faq.items` aynı anda hem SSS bölümünü hem de sayfadaki `FAQPage` JSON-LD
+şemasını besler ([`lib/jsonld.ts`](lib/jsonld.ts)). Soru-cevap metnini değiştirdiğinizde
+şema kendiliğinden güncellenir.
+
+**Fiyat değiştirdiğinizde JSON-LD'yi de güncelleyin:** `SoftwareApplication` şemasındaki
+`offers` dizisi sayısal fiyatları ayrıca tutar (`lib/jsonld.ts`). Arama motorlarına
+tutarlı veri gitmesi için orayı da düzeltin.
+
+---
+
+## Ortam değişkenleri
+
+`.env.example` dosyasını `.env.local` olarak kopyalayın:
+
+```bash
+cp .env.example .env.local
+```
+
+| Değişken | Açıklama |
+|---|---|
+| `NEXT_PUBLIC_GA_ID` | Google Analytics ölçüm kimliği (`G-XXXXXXXXXX`) |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta (Facebook) Pixel kimliği |
+
+İkisi de **isteğe bağlıdır**. Tanımlı değilse ilgili script sayfaya hiç basılmaz —
+boş `<script>` etiketi veya kırık istek kalmaz ([`components/Analytics.tsx`](components/Analytics.tsx)).
+
+Vercel'de: **Project → Settings → Environment Variables** altına aynı isimlerle ekleyin
+(Production, Preview ve Development için ayrı ayrı). `NEXT_PUBLIC_` önekli değişkenler
+tarayıcıya gönderilir, gizli veri koymayın. Değişken ekledikten sonra yeniden deploy edin.
+
+---
+
+## Tanıtım videosu
+
+Hero bölümündeki **"Tanıtım videosunu izle"** butonu yalnızca
+`public/sporcum-tanitim.mp4` dosyası varsa görünür. Dosya yoksa buton hiç basılmaz —
+kırık link oluşmaz.
+
+Video eklemek için dosyayı `public/sporcum-tanitim.mp4` olarak koyup yeniden deploy edin.
+Kontrol derleme anında yapılır ([`components/Hero.tsx`](components/Hero.tsx)), bu yüzden
+dosyayı ekledikten sonra mutlaka yeni bir build gerekir.
+
+---
+
+## Vercel'e deploy
+
+### 1. Projeyi Vercel'e alın
+
+Depoyu GitHub/GitLab/Bitbucket'a gönderdikten sonra:
+
+1. [vercel.com/new](https://vercel.com/new) → depoyu seçin.
+2. Framework olarak **Next.js** otomatik algılanır; build ayarlarını değiştirmeyin.
+3. Ortam değişkenlerini (varsa) ekleyin.
+4. **Deploy**.
+
+Depo kullanmadan doğrudan göndermek için:
+
+```bash
+npx vercel --prod
+```
+
+### 2. `sporcum.app` alan adını bağlama
+
+1. Vercel'de **Project → Settings → Domains**.
+2. `sporcum.app` yazıp **Add** deyin. `www.sporcum.app` de eklenip apex'e yönlendirilebilir.
+3. Vercel size DNS kaydı verir. Alan adı sağlayıcınızın panelinde:
+
+   | Tip | Ad | Değer |
+   |---|---|---|
+   | `A` | `@` | `76.76.21.21` |
+   | `CNAME` | `www` | `cname.vercel-dns.com` |
+
+   Alternatif olarak alan adının nameserver'larını Vercel'e devredebilirsiniz
+   (`ns1.vercel-dns.com` / `ns2.vercel-dns.com`); bu durumda A ve CNAME kaydına gerek kalmaz.
+
+   > Vercel panelinde gösterilen değerler yukarıdakinden farklıysa **panelde yazan
+   > değerleri** kullanın.
+
+4. DNS yayılmasını bekleyin (genelde birkaç dakika, en fazla birkaç saat). Vercel
+   SSL sertifikasını kendiliğinden alır.
+5. `sporcum.app` alan adını **Production** ortamına atayın ve Domains ekranında
+   ana (primary) alan adı olarak işaretleyin.
+
+### 3. Deploy sonrası kontrol
+
+- `https://sporcum.app/robots.txt` ve `https://sporcum.app/sitemap.xml` açılıyor mu?
+- `https://sporcum.app/opengraph-image` görseli üretiliyor mu?
+- Google Search Console'a `sporcum.app` mülkünü ekleyip site haritasını gönderin.
+
+> Alan adı [`lib/content.ts`](lib/content.ts) içindeki `site.url` değerinden okunur.
+> Canonical, Open Graph, `sitemap.xml` ve `robots.txt` hep buradan beslenir. Alan adı
+> değişirse yalnızca orayı güncelleyin.
+
+---
+
+## Proje yapısı
+
+```
+app/
+  layout.tsx            metadata, fontlar, JSON-LD, analytics
+  page.tsx              bölümlerin sırası
+  globals.css           marka renkleri (CSS değişkenleri), beliriş animasyonu
+  opengraph-image.tsx   OG görseli koddan üretilir (1200×630)
+  sitemap.ts / robots.ts
+components/
+  Logo.tsx              futbol topu + wordmark (inline SVG)
+  Icons.tsx             tüm ikonlar — harici ikon paketi yok
+  WhatsAppCTA.tsx       sitedeki her WhatsApp butonu bunu kullanır
+  FloatingWhatsApp.tsx  mobilde sabit, yukarı kaydırınca beliren buton
+  VideoModal.tsx        tanıtım videosu modalı (ESC ile kapanır)
+  Reveal.tsx            IntersectionObserver ile scroll'da beliriş
+  Header · Hero · Problem · Platform · AIAssistant · Growth ·
+  Prerequisite · Pricing · Steps · Faq · Closing · Footer
+lib/
+  content.ts            TÜM metinler ve fiyatlar
+  jsonld.ts             Organization, SoftwareApplication, FAQPage şemaları
+```
+
+### Teknik notlar
+
+- **Harici bağımlılık yok.** UI kütüphanesi, ikon paketi, animasyon kütüphanesi ve stok
+  görsel kullanılmaz. Fontlar `next/font/google` ile kendi sunucumuzdan servis edilir.
+- **Animasyon** yalnızca CSS geçişi + `IntersectionObserver`. `prefers-reduced-motion`
+  açıksa tüm geçişler kapanır ve içerik doğrudan görünür olur. JavaScript kapalıysa da
+  içerik görünür kalır (`.no-js` sınıfı).
+- **SSS** `<details>` üzerine kuruludur; JavaScript olmadan da açılıp kapanır.
+- **Renkler** `app/globals.css` içinde CSS değişkeni olarak tanımlıdır. Markadaki
+  `--muted` (#6E7B76) açık zeminlerde WCAG AA eşiğinin (4.5:1) hemen altında kaldığı için
+  gövde metinlerinde bir tık koyu türevi olan `--muted-strong` (#626E69) kullanılır;
+  `--muted` marka tokenı olarak korunur.
+- **Renk paleti dışına çıkmayın:** gradyan, cam efekti ve neon bilinçli olarak yoktur.
+
+---
+
+## İçerik kuralları
+
+Bu sitede **uydurma veri yoktur ve olmamalıdır**:
+
+- Müşteri adı, logo, yorum veya referans yok.
+- İstatistik, oran veya "%X artış" iddiası yok.
+- Deneme sürümü, iade garantisi veya süre taahhüdü yok.
+- Hero'daki panel maketi CSS ile çizilmiştir; içindeki isimler (Mert Hakan, U14
+  Basketbol vb.) açıkça sahte örnek veridir, gerçek ekran görüntüsü değildir.
+- SSS'te bilinmeyen bir konu sorulduğunda cevap "görüşmede netleştiriyoruz" der.
+
+Yeni bölüm veya metin eklerken bu kurallara uyun.
