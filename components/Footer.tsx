@@ -1,5 +1,5 @@
 import Logo, { LogoMark } from "./Logo";
-import { contact, footer, nav, site, waMessages } from "@/lib/content";
+import { company, contact, footer, nav, privacy, site, waMessages } from "@/lib/content";
 import { whatsappHref } from "./WhatsAppCTA";
 
 export default function Footer() {
@@ -68,9 +68,31 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 border-t border-line pt-8">
+          <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-green-700">
+            {footer.companyTitle}
+          </h2>
+          <address className="flex flex-col gap-1.5 not-italic text-[0.88rem] leading-relaxed text-muted-strong">
+            <span className="font-semibold text-text/85">{company.legalName}</span>
+            <span>
+              {company.taxNumberLabel}: {company.taxNumber} · {company.taxOffice}
+            </span>
+            <span>{company.addressLine}</span>
+          </address>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[0.86rem] text-muted-strong">{footer.copyright}</p>
-          <p className="text-[0.86rem] text-muted-strong">{site.domain}</p>
+          <div className="flex items-center gap-4">
+            <a
+              href={`/${privacy.slug}`}
+              className="link-underline text-[0.86rem] text-text/80 transition-colors hover:text-green-800"
+            >
+              {footer.privacyLabel}
+            </a>
+            <span aria-hidden="true" className="text-line">·</span>
+            <span className="text-[0.86rem] text-muted-strong">{site.domain}</span>
+          </div>
         </div>
       </div>
     </footer>

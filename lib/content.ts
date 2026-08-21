@@ -39,12 +39,27 @@ export const waMessages = {
   demo: "Merhaba, Sporcum için demo talep etmek istiyorum.",
 } as const;
 
+/** Tüzel kişi bilgileri. Faturalandırma ve KVKK metninde aynı kaynaktan kullanılır. */
+export const company = {
+  legalName: "Evizit Teknoloji A.Ş.",
+  taxNumberLabel: "VKN",
+  taxNumber: "3820508382",
+  taxOffice: "Pendik Vergi Dairesi",
+  street: "Sanayi Mahallesi, Teknokent Bulvarı No 1/4C, İç Kapı No 313",
+  district: "Pendik",
+  city: "İstanbul",
+  country: "Türkiye",
+  countryCode: "TR",
+  /** Footer'da tek satır olarak basılan hali */
+  addressLine: "Sanayi Mahallesi, Teknokent Bulvarı No 1/4C, İç Kapı No 313, Pendik / İstanbul",
+} as const;
+
 export const nav = [
-  { label: "Platform", href: "#platform" },
-  { label: "Yapay Zeka", href: "#yapay-zeka" },
-  { label: "Dijital Büyüme", href: "#dijital-buyume" },
-  { label: "Fiyatlar", href: "#fiyatlar" },
-  { label: "İletişim", href: "#iletisim" },
+  { label: "Platform", href: "/#platform" },
+  { label: "Yapay Zeka", href: "/#yapay-zeka" },
+  { label: "Dijital Büyüme", href: "/#dijital-buyume" },
+  { label: "Fiyatlar", href: "/#fiyatlar" },
+  { label: "İletişim", href: "/#iletisim" },
 ] as const;
 
 export const hero = {
@@ -324,9 +339,103 @@ export const closing = {
   cta: "WhatsApp'tan yazın",
 } as const;
 
+/* ------------------------------------------------------------------ */
+/* GİZLİLİK ve KVKK — /gizlilik sayfası                                */
+/*                                                                     */
+/* DİKKAT: Bu metin yalnızca sitede teknik olarak doğrulanabilen        */
+/* durumları anlatır (formun olmaması, çerezlerin ortam değişkenine     */
+/* bağlı çalışması, iletişimin WhatsApp/e-posta üzerinden yürümesi).    */
+/* Saklama süreleri ve amaç bazlı hukuki sebepler bilinçli olarak       */
+/* yazılmamıştır — bunları hukuk danışmanınızla belirleyip buraya       */
+/* eklemeniz gerekir.                                                   */
+/* ------------------------------------------------------------------ */
+
+export const privacy = {
+  slug: "gizlilik",
+  title: "Gizlilik ve KVKK Aydınlatma Metni",
+  metaTitle: "Gizlilik ve KVKK Aydınlatma Metni",
+  metaDescription:
+    "Sporcum (sporcum.app) gizlilik ve KVKK aydınlatma metni. Veri sorumlusu, işlenen veriler, çerezler ve KVKK kapsamındaki haklarınız.",
+  updatedLabel: "Son güncelleme",
+  updatedAt: "21 Ağustos 2026",
+  intro:
+    "Bu metin, sporcum.app adresindeki tanıtım sitesinin ziyaretçilerine yöneliktir ve 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında hazırlanmıştır.",
+  sections: [
+    {
+      id: "veri-sorumlusu",
+      title: "Veri sorumlusu",
+      paragraphs: [
+        "Kişisel verileriniz, veri sorumlusu sıfatıyla aşağıdaki şirket tarafından işlenir:",
+      ],
+      company: true,
+    },
+    {
+      id: "toplanan-veriler",
+      title: "Bu sitede hangi veriler toplanıyor?",
+      paragraphs: [
+        "Sitede iletişim formu bulunmuyor. Site, siz bir işlem yapmadıkça adınız, telefonunuz veya e-postanız gibi bilgileri kendiliğinden toplamaz.",
+        "Siteyi ziyaret ettiğinizde, barındırma altyapısı tarafından teknik olarak zorunlu sunucu kayıtları (IP adresi, tarayıcı bilgisi, istek zamanı) tutulabilir. Bu kayıtlar sitenin çalışması ve güvenliği için gereklidir.",
+      ],
+    },
+    {
+      id: "iletisim",
+      title: "Bizimle iletişime geçtiğinizde",
+      paragraphs: [
+        "Sitedeki tüm butonlar sizi WhatsApp'a yönlendirir; ayrıca e-posta ile de yazabilirsiniz. Bu kanallardan bize ilettiğiniz bilgiler (adınız, telefon numaranız, kulübünüze dair paylaştığınız bilgiler ve mesaj içeriği) talebinizi yanıtlamak amacıyla işlenir.",
+        "WhatsApp üzerinden yürüyen yazışmalar, WhatsApp'ı işleten Meta Platforms altyapısı üzerinden iletilir ve bu hizmetin kendi koşullarına tabidir.",
+      ],
+    },
+    {
+      id: "cerezler",
+      title: "Çerezler ve ölçümleme",
+      paragraphs: [
+        "Site, çalışması için zorunlu olmayan hiçbir çerezi kendiliğinden yerleştirmez.",
+        "Google Analytics ve Meta Pixel yalnızca ilgili ortam değişkenleri tanımlandığında sayfaya eklenir; tanımlı değilse bu araçlara ait hiçbir kod sayfaya basılmaz. Etkin oldukları durumda, site kullanımını ölçmek ve reklam performansını takip etmek amacıyla çerez ve benzeri teknolojiler aracılığıyla kullanım verisi toplanır.",
+        "Tarayıcı ayarlarınızdan çerezleri engelleyebilir veya silebilirsiniz.",
+      ],
+    },
+    {
+      id: "aktarim",
+      title: "Verilerin aktarımı",
+      paragraphs: [
+        "Yukarıda anlatılan işleyiş gereği verileriniz şu hizmet sağlayıcıların altyapısında işlenebilir: barındırma için Vercel, ölçümleme etkinse Google (Analytics), reklam ölçümlemesi etkinse ve WhatsApp yazışmalarında Meta Platforms.",
+        "Bu sağlayıcıların sunucuları yurt dışında bulunabilir; bu durumda aktarım, KVKK'nın yurt dışına aktarıma ilişkin hükümleri çerçevesinde gerçekleşir.",
+      ],
+    },
+    {
+      id: "haklariniz",
+      title: "KVKK kapsamındaki haklarınız",
+      paragraphs: [
+        "Kanun'un 11. maddesi uyarınca veri sorumlusuna başvurarak şu haklarınızı kullanabilirsiniz:",
+      ],
+      list: [
+        "Kişisel verinizin işlenip işlenmediğini öğrenme",
+        "İşlenmişse buna ilişkin bilgi talep etme",
+        "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme",
+        "Yurt içinde veya yurt dışında verilerin aktarıldığı üçüncü kişileri bilme",
+        "Eksik veya yanlış işlenmiş olması hâlinde düzeltilmesini isteme",
+        "Kanun'daki şartlar çerçevesinde silinmesini veya yok edilmesini isteme",
+        "Düzeltme, silme ve yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme",
+        "Münhasıran otomatik sistemlerle analiz edilmesi suretiyle aleyhinize bir sonuç ortaya çıkmasına itiraz etme",
+        "Kanuna aykırı işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme",
+      ],
+    },
+    {
+      id: "basvuru",
+      title: "Başvuru",
+      paragraphs: [
+        "Haklarınıza ilişkin taleplerinizi info@sporcum.app adresine e-posta ile veya yukarıdaki şirket adresine yazılı olarak iletebilirsiniz. Başvurunuz, Kanun'da öngörülen süre içinde sonuçlandırılır.",
+      ],
+    },
+  ],
+  backLabel: "Ana sayfaya dön",
+} as const;
+
 export const footer = {
   tagline: "Spor okulları ve kulüpler için yapay zeka destekli yönetim platformu.",
   copyright: `© ${new Date().getFullYear()} Sporcum. Tüm hakları saklıdır.`,
   linksTitle: "Bölümler",
   contactTitle: "İletişim",
+  companyTitle: "Şirket",
+  privacyLabel: "Gizlilik ve KVKK",
 } as const;

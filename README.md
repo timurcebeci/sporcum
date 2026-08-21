@@ -54,6 +54,8 @@ yalnızca burayı düzenlemeniz yeterli.
 | Ön koşul metni | `prerequisite.lines` |
 | SSS soru ve cevapları | `faq.items` |
 | İletişim bilgileri (kişi, e-posta, WhatsApp numarası) | `contact` |
+| Şirket bilgileri (unvan, VKN, vergi dairesi, adres) | `company` |
+| Gizlilik / KVKK metni ve güncelleme tarihi | `privacy` |
 | WhatsApp mesaj şablonları | `waMessages` |
 | Menü bağlantıları | `nav` |
 
@@ -64,6 +66,27 @@ yalnızca burayı düzenlemeniz yeterli.
 **Fiyat değiştirdiğinizde JSON-LD'yi de güncelleyin:** `SoftwareApplication` şemasındaki
 `offers` dizisi sayısal fiyatları ayrıca tutar (`lib/jsonld.ts`). Arama motorlarına
 tutarlı veri gitmesi için orayı da düzeltin.
+
+---
+
+## Gizlilik ve KVKK sayfası
+
+`/gizlilik` adresinde ayrı bir sayfa olarak durur ([app/gizlilik/page.tsx](app/gizlilik/page.tsx));
+metnin tamamı [lib/content.ts](lib/content.ts) içindeki `privacy` nesnesinden gelir.
+Footer'dan bağlantılıdır ve `sitemap.xml` içine dahildir. Meta ve Google reklam
+hesapları bir gizlilik politikası URL'si istediğinde bu adresi verebilirsiniz.
+
+Şirket bilgileri `company` nesnesinde tek yerde tutulur; hem footer'daki şirket
+bloğu hem KVKK sayfasındaki veri sorumlusu kutusu hem de `Organization`
+JSON-LD şeması (`legalName`, `taxID`, `address`) oradan beslenir.
+
+> **Yayına almadan önce hukuk danışmanınıza okutun.** Metin yalnızca sitede
+> teknik olarak doğrulanabilen durumları anlatır: form olmadığı, çerezlerin
+> ortam değişkenine bağlı çalıştığı, iletişimin WhatsApp ve e-posta üzerinden
+> yürüdüğü. **Saklama süreleri ve amaç bazlı hukuki sebepler bilinçli olarak
+> yazılmamıştır** — bu bilgiler bize verilmediği için uydurulmadı, sizin
+> belirleyip `privacy.sections` içine eklemeniz gerekir. `privacy.updatedAt`
+> alanındaki tarihi de her değişiklikte güncelleyin.
 
 ---
 
@@ -158,6 +181,7 @@ npx vercel --prod
 app/
   layout.tsx            metadata, fontlar, JSON-LD, analytics
   page.tsx              bölümlerin sırası
+  gizlilik/page.tsx     gizlilik ve KVKK aydınlatma metni
   globals.css           marka renkleri (CSS değişkenleri), beliriş animasyonu
   opengraph-image.tsx   OG görseli koddan üretilir (1200×630)
   sitemap.ts / robots.ts

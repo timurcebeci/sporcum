@@ -6,7 +6,8 @@ import WhatsAppCTA from "./WhatsAppCTA";
 import { IconClose, IconMenu } from "./Icons";
 import { nav, waMessages } from "@/lib/content";
 
-export default function Header() {
+/** forceSolid: alt sayfalarda (koyu hero olmadığında) header her zaman zeminli görünür. */
+export default function Header({ forceSolid = false }: { forceSolid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -27,7 +28,8 @@ export default function Header() {
   }, [menuOpen]);
 
   // Sayfa başındayken header koyu yeşil hero'nun üstünde durur: açık renk metin.
-  const solid = scrolled || menuOpen;
+  // Hero'suz sayfalarda forceSolid ile her zaman zeminli kalır.
+  const solid = forceSolid || scrolled || menuOpen;
 
   return (
     <header
