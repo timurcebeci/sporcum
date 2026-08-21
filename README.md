@@ -201,6 +201,9 @@ lib/
 
 ### Teknik notlar
 
+- **Next.js 16 / React 19.** Sürüm düşürmeyin: Next 15.5.x hattı, taşıdığı
+  `postcss` ve `sharp` sürümleri nedeniyle güvenlik uyarısı veriyor ve Vercel
+  bu sürümlerde derlemeyi durduruyor. `npm audit` sıfır açıkla geçmelidir.
 - **Harici bağımlılık yok.** UI kütüphanesi, ikon paketi, animasyon kütüphanesi ve stok
   görsel kullanılmaz. Fontlar `next/font/google` ile kendi sunucumuzdan servis edilir.
 - **Animasyon** yalnızca CSS geçişi + `IntersectionObserver`. `prefers-reduced-motion`
