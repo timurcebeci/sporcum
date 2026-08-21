@@ -24,11 +24,11 @@ export const organizationLd = {
     addressCountry: company.countryCode,
   },
   areaServed: { "@type": "Country", name: "Türkiye" },
+  sameAs: [contact.instagramUrl],
   contactPoint: [
     {
       "@type": "ContactPoint",
       contactType: "sales",
-      name: `${contact.personName} — ${contact.personRole}`,
       email: contact.email,
       url: `https://wa.me/${contact.whatsappNumber}`,
       availableLanguage: ["tr"],

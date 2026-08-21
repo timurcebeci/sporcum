@@ -1,6 +1,7 @@
 import Logo, { LogoMark } from "./Logo";
 import { company, contact, footer, nav, privacy, site, waMessages } from "@/lib/content";
-import { whatsappHref } from "./WhatsAppCTA";
+import WhatsAppCTA from "./WhatsAppCTA";
+import { Icon } from "./Icons";
 
 export default function Footer() {
   return (
@@ -46,25 +47,26 @@ export default function Footer() {
             <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-green-700">
               {footer.contactTitle}
             </h2>
-            <address className="flex flex-col gap-2.5 not-italic">
-              <span className="text-[0.94rem] text-text/80">
-                {contact.personName} — {contact.personRole}
-              </span>
+            <div className="flex flex-col items-start gap-3">
               <a
                 href={`mailto:${contact.email}`}
-                className="link-underline w-fit text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
+                className="link-underline text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
               >
                 {contact.email}
               </a>
               <a
-                href={whatsappHref(waMessages.header)}
+                href={contact.instagramUrl}
                 target="_blank"
                 rel="noopener"
-                className="link-underline w-fit text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
+                className="link-underline inline-flex items-center gap-2 text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
               >
-                {contact.whatsappLabel}
+                <Icon name="instagram" size={17} />
+                @{contact.instagramHandle}
               </a>
-            </address>
+              <WhatsAppCTA message={waMessages.header} variant="dark" size="sm" className="mt-1">
+                WhatsApp'tan yazın
+              </WhatsAppCTA>
+            </div>
           </div>
         </div>
 

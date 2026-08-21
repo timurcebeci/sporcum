@@ -17,10 +17,9 @@ export const site = {
 export const contact = {
   /** Yalnızca WhatsApp bağlantısı için kullanılır; sayfada numara olarak gösterilmez. */
   whatsappNumber: "905307750880",
-  whatsappLabel: "WhatsApp",
   email: "info@sporcum.app",
-  personName: "Emre Uzunşimşek",
-  personRole: "Onboarding Specialist",
+  instagramHandle: "sporcum.app",
+  instagramUrl: "https://www.instagram.com/sporcum.app/",
 } as const;
 
 /** WhatsApp'a giden hazır mesajlar — bölüm bazlı */

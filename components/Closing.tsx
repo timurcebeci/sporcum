@@ -1,5 +1,5 @@
 import { closing, contact, waMessages } from "@/lib/content";
-import { IconMail, IconWhatsApp } from "./Icons";
+import { Icon, IconMail } from "./Icons";
 import WhatsAppCTA, { whatsappHref } from "./WhatsAppCTA";
 import { PitchMotif } from "./Decor";
 
@@ -34,32 +34,24 @@ export default function Closing() {
           </div>
         </div>
 
-        <address className="reveal mx-auto mt-14 flex max-w-[640px] flex-col items-center gap-5 rounded-2xl border border-white/12 bg-white/[0.04] p-6 text-center not-italic sm:p-7">
-          <div>
-            <p className="font-display text-[1.1rem] font-extrabold text-cream">
-              {contact.personName}
-            </p>
-            <p className="mt-1 text-[0.88rem] text-green-400">{contact.personRole}</p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
-            <a
-              href={`mailto:${contact.email}`}
-              className="inline-flex items-center justify-center gap-2.5 text-[0.98rem] font-medium text-cream/85 transition-colors hover:text-green-400"
-            >
-              <IconMail size={19} />
-              {contact.email}
-            </a>
-            <a
-              href={whatsappHref(waMessages.closing)}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-center gap-2.5 text-[0.98rem] font-medium text-cream/85 transition-colors hover:text-green-400"
-            >
-              <IconWhatsApp size={19} />
-              {contact.whatsappLabel}
-            </a>
-          </div>
-        </address>
+        <div className="reveal mx-auto mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
+          <a
+            href={`mailto:${contact.email}`}
+            className="inline-flex items-center justify-center gap-2.5 text-[0.98rem] font-medium text-cream/85 transition-colors hover:text-green-400"
+          >
+            <IconMail size={19} />
+            {contact.email}
+          </a>
+          <a
+            href={contact.instagramUrl}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center justify-center gap-2.5 text-[0.98rem] font-medium text-cream/85 transition-colors hover:text-green-400"
+          >
+            <Icon name="instagram" size={19} />
+            @{contact.instagramHandle}
+          </a>
+        </div>
       </div>
     </section>
   );

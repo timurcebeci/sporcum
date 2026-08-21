@@ -53,7 +53,7 @@ yalnızca burayı düzenlemeniz yeterli.
 | KDV satırı | `pricing.footnoteStrong` + `pricing.footnoteRest` |
 | Ön koşul metni | `prerequisite.lines` |
 | SSS soru ve cevapları | `faq.items` |
-| İletişim bilgileri (kişi, e-posta, WhatsApp numarası) | `contact` |
+| İletişim bilgileri (e-posta, WhatsApp numarası, Instagram) | `contact` |
 | Şirket bilgileri (unvan, VKN, vergi dairesi, adres) | `company` |
 | Gizlilik / KVKK metni ve güncelleme tarihi | `privacy` |
 | WhatsApp mesaj şablonları | `waMessages` |
@@ -180,6 +180,9 @@ npx vercel --prod
 ```
 app/
   layout.tsx            metadata, fontlar, JSON-LD, analytics
+  favicon.ico           16/32/48 px, RGBA gömülü PNG'ler
+  icon.png              512 px — tarayıcı ve PWA ikonu
+  apple-icon.png        180 px — iOS ana ekran ikonu
   page.tsx              bölümlerin sırası
   gizlilik/page.tsx     gizlilik ve KVKK aydınlatma metni
   globals.css           marka renkleri (CSS değişkenleri), beliriş animasyonu
@@ -198,6 +201,18 @@ lib/
   content.ts            TÜM metinler ve fiyatlar
   jsonld.ts             Organization, SoftwareApplication, FAQPage şemaları
 ```
+
+### İkonlar
+
+`app/` altındaki üç dosya Next tarafından otomatik olarak `<link rel="icon">` ve
+`<link rel="apple-touch-icon">` etiketlerine dönüştürülür; elle etiket eklemeyin.
+Kaynak logodan üretildiler; grain temizlenip renkler markanın krem/yeşiline
+oturtuldu. 16 px girdisi ince çizgiler o boyutta okunmadığı için aynı top daha
+kalın çizgiyle yeniden çizilerek hazırlandı.
+
+> ICO içine gömülen PNG'ler **RGBA (renk tipi 6)** olmak zorunda — Next'in ICO
+> çözücüsü paletli PNG kabul etmiyor ve derleme "Processing image failed" ile
+> düşüyor. İkonları değiştirirseniz buna dikkat edin.
 
 ### Teknik notlar
 
