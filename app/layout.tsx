@@ -48,12 +48,12 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     title: site.title,
-    description: site.description,
+    description: site.longDescription,
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
-    description: site.description,
+    description: site.longDescription,
   },
   robots: {
     index: true,

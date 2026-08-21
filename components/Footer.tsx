@@ -1,7 +1,7 @@
 import Logo, { LogoMark } from "./Logo";
 import { company, contact, footer, nav, privacy, site, waMessages } from "@/lib/content";
 import WhatsAppCTA from "./WhatsAppCTA";
-import { Icon } from "./Icons";
+import { Icon, IconMail } from "./Icons";
 
 export default function Footer() {
   return (
@@ -50,8 +50,9 @@ export default function Footer() {
             <div className="flex flex-col items-start gap-3">
               <a
                 href={`mailto:${contact.email}`}
-                className="link-underline text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
+                className="link-underline inline-flex items-center gap-2 text-[0.94rem] text-text/80 transition-colors hover:text-green-800"
               >
+                <IconMail size={17} />
                 {contact.email}
               </a>
               <a

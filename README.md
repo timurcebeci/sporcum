@@ -56,6 +56,7 @@ yalnızca burayı düzenlemeniz yeterli.
 | İletişim bilgileri (e-posta, WhatsApp numarası, Instagram) | `contact` |
 | Şirket bilgileri (unvan, VKN, vergi dairesi, adres) | `company` |
 | Gizlilik / KVKK metni ve güncelleme tarihi | `privacy` |
+| Meta başlık / açıklama | `site.title`, `site.description`, `site.longDescription` |
 | WhatsApp mesaj şablonları | `waMessages` |
 | Menü bağlantıları | `nav` |
 
@@ -188,6 +189,7 @@ app/
   globals.css           marka renkleri (CSS değişkenleri), beliriş animasyonu
   opengraph-image.tsx   OG görseli koddan üretilir (1200×630)
   sitemap.ts / robots.ts
+  llms.txt/route.ts     yapay zeka istemcileri için düz metin döküm
 components/
   Logo.tsx              futbol topu + wordmark (inline SVG)
   Icons.tsx             tüm ikonlar — harici ikon paketi yok
@@ -201,6 +203,21 @@ lib/
   content.ts            TÜM metinler ve fiyatlar
   jsonld.ts             Organization, SoftwareApplication, FAQPage şemaları
 ```
+
+### llms.txt
+
+`/llms.txt` adresinde, yapay zeka istemcilerinin siteyi tek istekte
+özetleyebilmesi için düz metin bir döküm üretilir
+([app/llms.txt/route.ts](app/llms.txt/route.ts)). İçerik ve fiyatlar
+`lib/content.ts`'ten gelir, yani sitedeki fiyatla her zaman aynıdır.
+Gelişmekte olan bir konvansiyondur (llmstxt.org); zorunlu bir standart değil,
+her istemci okumaz.
+
+### Meta başlık ve açıklama
+
+`site.title` ≤60, `site.description` ≤160 karakter tutulmalıdır — Google
+sonrasını keser. Daha uzun anlatım `site.longDescription` içindedir ve
+Open Graph / Twitter kartlarında, JSON-LD'de ve llms.txt'te kullanılır.
 
 ### İkonlar
 

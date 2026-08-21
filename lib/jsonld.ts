@@ -12,10 +12,9 @@ export const organizationLd = {
   name: site.name,
   legalName: company.legalName,
   url: site.url,
-  description: site.description,
+  description: site.longDescription,
   email: contact.email,
   taxID: company.taxNumber,
-  vatID: company.taxNumber,
   address: {
     "@type": "PostalAddress",
     streetAddress: company.street,

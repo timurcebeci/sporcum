@@ -7,9 +7,14 @@ export const site = {
   name: "Sporcum",
   domain: "sporcum.app",
   url: "https://sporcum.app",
-  title: "Sporcum — Spor okulları ve kulüpler için yapay zeka destekli yönetim platformu",
+  /** Arama sonucunda kesilmemesi için ≤60 karakter tutulur. */
+  title: "Sporcum — Spor Okulu ve Kulüp Yönetim Platformu",
+  /** Google ~160 karakterden sonrasını kesiyor. */
   description:
-    "Sporcum; spor okulları ve kulüpler için geliştirilmiş yapay zeka destekli yönetim platformu. Sporcu kaydı, yoklama, tahsilat, stok ve raporlama tek yerde. Web sitesi, SEO/GEO, kreatif prodüksiyon ve reklam yönetimi hizmetleriyle birlikte.",
+    "Spor okulları ve kulüpler için yapay zeka destekli yönetim platformu. Sporcu kaydı, yoklama, tahsilat ve raporlama tek panelde toplanır.",
+  /** Uzun tanım: OG/Twitter kartlarında ve llms.txt'te kullanılır. */
+  longDescription:
+    "Sporcum; spor okulları ve kulüpler için geliştirilmiş yapay zeka destekli yönetim platformu. Sporcu kaydından yoklamaya, tahsilattan reklam yönetimine kadar her şey tek yerde. Web sitesi, SEO/GEO, kreatif prodüksiyon ve reklam yönetimi hizmetleriyle birlikte.",
   locale: "tr_TR",
   ogAlt: "Sporcum — Sporun dijital geleceği",
 } as const;
