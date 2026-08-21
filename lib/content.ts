@@ -21,7 +21,7 @@ export const site = {
 
 export const contact = {
   /** Yalnızca WhatsApp bağlantısı için kullanılır; sayfada numara olarak gösterilmez. */
-  whatsappNumber: "905307750880",
+  whatsappNumber: "902822555170",
   email: "info@sporcum.app",
   instagramHandle: "sporcum.app",
   instagramUrl: "https://www.instagram.com/sporcum.app/",
