@@ -1,4 +1,4 @@
-# Sporcum — sporcum.app
+# Spor 7/24 — spor7-24.com
 
 Spor okulları ve kulüpler için yapay zeka destekli yönetim platformunun tek sayfalık
 tanıtım sitesi. Next.js (App Router) + TypeScript + Tailwind. Tüm dönüşüm WhatsApp
@@ -80,7 +80,7 @@ hesapları bir gizlilik politikası URL'si istediğinde bu adresi verebilirsiniz
 
 Şirket bilgileri `company` nesnesinde tek yerde tutulur ve **yalnızca KVKK
 sayfasındaki veri sorumlusu kutusunda** kullanılır. Site genelinde kimlik
-Sporcum markasıdır: footer'da künye yoktur, `Organization` JSON-LD şeması ve
+Spor 7/24 markasıdır: footer'da künye yoktur, `Organization` JSON-LD şeması ve
 `llms.txt` tüzel kişi bilgisi taşımaz.
 
 > KVKK aydınlatma metninde veri sorumlusu **tüzel kişi** olmak zorundadır;
@@ -122,10 +122,10 @@ tarayıcıya gönderilir, gizli veri koymayın. Değişken ekledikten sonra yeni
 ## Tanıtım videosu
 
 Hero bölümündeki **"Tanıtım videosunu izle"** butonu yalnızca
-`public/sporcum-tanitim.mp4` dosyası varsa görünür. Dosya yoksa buton hiç basılmaz —
+`public/spor7-24-tanitim.mp4` dosyası varsa görünür. Dosya yoksa buton hiç basılmaz —
 kırık link oluşmaz.
 
-Video eklemek için dosyayı `public/sporcum-tanitim.mp4` olarak koyup yeniden deploy edin.
+Video eklemek için dosyayı `public/spor7-24-tanitim.mp4` olarak koyup yeniden deploy edin.
 Kontrol derleme anında yapılır ([`components/Hero.tsx`](components/Hero.tsx)), bu yüzden
 dosyayı ekledikten sonra mutlaka yeni bir build gerekir.
 
@@ -148,10 +148,10 @@ Depo kullanmadan doğrudan göndermek için:
 npx vercel --prod
 ```
 
-### 2. `sporcum.app` alan adını bağlama
+### 2. `spor7-24.com` alan adını bağlama
 
 1. Vercel'de **Project → Settings → Domains**.
-2. `sporcum.app` yazıp **Add** deyin. `www.sporcum.app` de eklenip apex'e yönlendirilebilir.
+2. `spor7-24.com` yazıp **Add** deyin. `www.spor7-24.com` de eklenip apex'e yönlendirilebilir.
 3. Vercel size DNS kaydı verir. Alan adı sağlayıcınızın panelinde:
 
    | Tip | Ad | Değer |
@@ -167,14 +167,20 @@ npx vercel --prod
 
 4. DNS yayılmasını bekleyin (genelde birkaç dakika, en fazla birkaç saat). Vercel
    SSL sertifikasını kendiliğinden alır.
-5. `sporcum.app` alan adını **Production** ortamına atayın ve Domains ekranında
+5. `spor7-24.com` alan adını **Production** ortamına atayın ve Domains ekranında
    ana (primary) alan adı olarak işaretleyin.
 
 ### 3. Deploy sonrası kontrol
 
-- `https://sporcum.app/robots.txt` ve `https://sporcum.app/sitemap.xml` açılıyor mu?
-- `https://sporcum.app/opengraph-image` görseli üretiliyor mu?
-- Google Search Console'a `sporcum.app` mülkünü ekleyip site haritasını gönderin.
+- `https://www.spor7-24.com/robots.txt` ve `https://www.spor7-24.com/sitemap.xml` açılıyor mu?
+- `https://www.spor7-24.com/opengraph-image` görseli üretiliyor mu?
+- Google Search Console'a `spor7-24.com` mülkünü ekleyip site haritasını gönderin.
+
+> **www / apex:** Vercel `spor7-24.com` adresini `www.spor7-24.com`'e 308 ile
+> yönlendiriyor. Bu yüzden `site.url` **www'li** yazıldı — canonical, sitemap ve
+> Open Graph adreslerinin sunucunun gerçekte servis ettiği adresle aynı olması
+> gerekir. Apex'i birincil yapmak isterseniz Vercel → Domains'ten çevirip
+> `site.url`'ü de www'siz hale getirin; ikisi birlikte değişmeli.
 
 > Alan adı [`lib/content.ts`](lib/content.ts) içindeki `site.url` değerinden okunur.
 > Canonical, Open Graph, `sitemap.xml` ve `robots.txt` hep buradan beslenir. Alan adı

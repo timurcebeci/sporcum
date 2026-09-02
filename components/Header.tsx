@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import WhatsAppCTA from "./WhatsAppCTA";
 import { IconClose, IconMenu } from "./Icons";
-import { nav, waMessages } from "@/lib/content";
+import { nav, site, waMessages } from "@/lib/content";
 
 /** forceSolid: alt sayfalarda (koyu hero olmadığında) header her zaman zeminli görünür. */
 export default function Header({ forceSolid = false }: { forceSolid?: boolean }) {
@@ -45,7 +45,7 @@ export default function Header({ forceSolid = false }: { forceSolid?: boolean })
           className={`transition-[color,opacity] duration-300 hover:opacity-80 ${
             solid ? "text-green-800" : "text-cream"
           }`}
-          aria-label="Sporcum — sayfa başı"
+          aria-label={`${site.name} — sayfa başı`}
         >
           <Logo size={32} />
         </a>

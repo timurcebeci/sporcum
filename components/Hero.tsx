@@ -9,7 +9,7 @@ import { PitchMotif } from "./Decor";
 /** Tanıtım videosu public/ altında gerçekten var mı? Yoksa buton hiç basılmaz. */
 function videoExists() {
   try {
-    return fs.existsSync(path.join(process.cwd(), "public", "sporcum-tanitim.mp4"));
+    return fs.existsSync(path.join(process.cwd(), "public", "spor7-24-tanitim.mp4"));
   } catch {
     return false;
   }

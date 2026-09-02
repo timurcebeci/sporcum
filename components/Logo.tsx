@@ -49,7 +49,7 @@ type LogoProps = {
   wordmarkClassName?: string;
 };
 
-/** Topu + "Sporcum" wordmark. */
+/** Topu + "Spor 7/24" wordmark. */
 export default function Logo({ size = 34, className, wordmarkClassName }: LogoProps) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
@@ -59,7 +59,7 @@ export default function Logo({ size = 34, className, wordmarkClassName }: LogoPr
           wordmarkClassName ?? ""
         }`}
       >
-        Sporcum
+        Spor 7/24
       </span>
     </span>
   );

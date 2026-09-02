@@ -43,7 +43,7 @@ export const servicesIndex = {
   metaDescription:
     "Spor okulları ve kulüpler için yönetim platformu, yapay zeka asistanı, web sitesi, SEO/GEO, kreatif prodüksiyon ve Meta reklam yönetimi.",
   intro:
-    "Sporcum yalnızca bir yazılım değil. Kulübün içindeki işleyişi düzenleyen platformla, dışarıdan yeni sporcu getiren dijital çalışmayı aynı yerden yürütüyoruz. Hizmetleri ayrı ayrı da alabilirsiniz.",
+    "Spor 7/24 yalnızca bir yazılım değil. Kulübün içindeki işleyişi düzenleyen platformla, dışarıdan yeni sporcu getiren dijital çalışmayı aynı yerden yürütüyoruz. Hizmetleri ayrı ayrı da alabilirsiniz.",
   groups: [
     { title: "Kulübün içi", slugs: ["spor-okulu-yonetim-programi", "yapay-zeka-asistani"] },
     {
@@ -75,7 +75,7 @@ export const services: Service[] = [
     ],
     intro: [
       "Bir spor okulunun günlük işleyişi birbirine bağlı: sporcuyu kaydedersiniz, bir gruba yazarsınız, o grubun dersinde yoklama alırsınız, ay sonunda aidatı takip edersiniz. Bu adımlar ayrı defterlerde durduğunda her biri elle tekrar girilir.",
-      "Sporcum bu zincirin tamamını tek panelde tutar. Bir yerde girdiğiniz bilgi diğerinde hazır bekler; yoklamadan gelen katılım geçmişi de, tahsilattan gelen borç durumu da aynı sporcu kartında görünür.",
+      "Spor 7/24 bu zincirin tamamını tek panelde tutar. Bir yerde girdiğiniz bilgi diğerinde hazır bekler; yoklamadan gelen katılım geçmişi de, tahsilattan gelen borç durumu da aynı sporcu kartında görünür.",
     ],
     audience: {
       title: "Kimler kullanıyor",
@@ -119,7 +119,7 @@ export const services: Service[] = [
         a: "Ödeme planları, tahsil edilen tutarlar ve kalan borçlar sporcu bazında görünür. Kulübün nakit akışı, gelir ve gider kalemleri ise ayrı bir kasa ekranından izlenir.",
       },
     ],
-    waMessage: "Merhaba, Sporcum yönetim platformu hakkında bilgi almak istiyorum.",
+    waMessage: "Merhaba, Spor 7/24 yönetim platformu hakkında bilgi almak istiyorum.",
     related: ["yapay-zeka-asistani", "spor-kulubu-web-sitesi"],
   },
 

@@ -59,7 +59,7 @@ export default async function Image() {
               letterSpacing: "-0.03em",
             }}
           >
-            Sporcum
+            {site.name}
           </span>
         </div>
 

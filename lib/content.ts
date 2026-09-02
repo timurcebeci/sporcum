@@ -4,43 +4,44 @@
  */
 
 export const site = {
-  name: "Sporcum",
-  domain: "sporcum.app",
-  url: "https://sporcum.app",
+  name: "Spor 7/24",
+  domain: "spor7-24.com",
+  /** Vercel apex'i www'ye yönlendiriyor; canonical bununla aynı olmalı. */
+  url: "https://www.spor7-24.com",
   /** Arama sonucunda kesilmemesi için ≤60 karakter tutulur. */
-  title: "Sporcum — Spor Okulu ve Kulüp Yönetim Platformu",
+  title: "Spor 7/24 — Spor Okulu ve Kulüp Yönetim Platformu",
   /** Google ~160 karakterden sonrasını kesiyor. */
   description:
     "Spor okulları ve kulüpler için yapay zeka destekli yönetim platformu. Sporcu kaydı, yoklama, tahsilat ve raporlama tek panelde toplanır.",
   /** Uzun tanım: OG/Twitter kartlarında ve llms.txt'te kullanılır. */
   longDescription:
-    "Sporcum; spor okulları ve kulüpler için geliştirilmiş yapay zeka destekli yönetim platformu. Sporcu kaydından yoklamaya, tahsilattan reklam yönetimine kadar her şey tek yerde. Web sitesi, SEO/GEO, kreatif prodüksiyon ve reklam yönetimi hizmetleriyle birlikte.",
+    "Spor 7/24; spor okulları ve kulüpler için geliştirilmiş yapay zeka destekli yönetim platformu. Sporcu kaydından yoklamaya, tahsilattan reklam yönetimine kadar her şey tek yerde. Web sitesi, SEO/GEO, kreatif prodüksiyon ve reklam yönetimi hizmetleriyle birlikte.",
   locale: "tr_TR",
-  ogAlt: "Sporcum — Sporun dijital geleceği",
+  ogAlt: "Spor 7/24 — Sporun dijital geleceği",
 } as const;
 
 export const contact = {
   /** Yalnızca WhatsApp bağlantısı için kullanılır; sayfada numara olarak gösterilmez. */
   whatsappNumber: "902822555170",
-  email: "info@sporcum.app",
+  email: "info@spor7-24.com",
   instagramHandle: "sporcum.app",
   instagramUrl: "https://www.instagram.com/sporcum.app/",
 } as const;
 
 /** WhatsApp'a giden hazır mesajlar — bölüm bazlı */
 export const waMessages = {
-  hero: "Merhaba, Sporcum hakkında bilgi almak istiyorum.",
-  header: "Merhaba, Sporcum hakkında bilgi almak istiyorum.",
-  float: "Merhaba, Sporcum hakkında bilgi almak istiyorum.",
-  pricing: "Merhaba, Sporcum fiyatları hakkında bilgi almak istiyorum.",
+  hero: "Merhaba, Spor 7/24 hakkında bilgi almak istiyorum.",
+  header: "Merhaba, Spor 7/24 hakkında bilgi almak istiyorum.",
+  float: "Merhaba, Spor 7/24 hakkında bilgi almak istiyorum.",
+  pricing: "Merhaba, Spor 7/24 fiyatları hakkında bilgi almak istiyorum.",
   website: "Merhaba, web sitesi ve SEO/GEO hizmetiniz hakkında bilgi almak istiyorum.",
-  platform: "Merhaba, Sporcum yönetim platformu hakkında bilgi almak istiyorum.",
+  platform: "Merhaba, Spor 7/24 yönetim platformu hakkında bilgi almak istiyorum.",
   assistant: "Merhaba, yapay zeka asistanı hakkında bilgi almak istiyorum.",
   seoGeo: "Merhaba, SEO ve GEO hizmetiniz hakkında bilgi almak istiyorum.",
   creative: "Merhaba, kreatif prodüksiyon hizmetiniz hakkında bilgi almak istiyorum.",
   ads: "Merhaba, Meta reklam yönetimi hizmetiniz hakkında bilgi almak istiyorum.",
-  closing: "Merhaba, Sporcum hakkında bilgi almak istiyorum.",
-  demo: "Merhaba, Sporcum için demo talep etmek istiyorum.",
+  closing: "Merhaba, Spor 7/24 hakkında bilgi almak istiyorum.",
+  demo: "Merhaba, Spor 7/24 için demo talep etmek istiyorum.",
 } as const;
 
 /** Tüzel kişi bilgileri. Faturalandırma ve KVKK metninde aynı kaynaktan kullanılır. */
@@ -70,13 +71,13 @@ export const nav = [
 export const hero = {
   eyebrow: "Spor okulları ve kulüpler için",
   h1: "Spor okulunuzu yönetmek hiç bu kadar kolay olmamıştı.",
-  sub: "Sporcum; spor okulları ve kulüpler için geliştirilmiş yapay zeka destekli yeni nesil yönetim platformu. Sporcu kaydından yoklamaya, tahsilattan reklam yönetimine kadar her şey tek yerde.",
+  sub: "Spor 7/24; spor okulları ve kulüpler için geliştirilmiş yapay zeka destekli yeni nesil yönetim platformu. Sporcu kaydından yoklamaya, tahsilattan reklam yönetimine kadar her şey tek yerde.",
   primaryCta: "WhatsApp'tan demo talep et",
   secondaryCta: "Tanıtım videosunu izle",
-  videoSrc: "/sporcum-tanitim.mp4",
-  videoTitle: "Sporcum tanıtım videosu",
+  videoSrc: "/spor7-24-tanitim.mp4",
+  videoTitle: "Spor 7/24 tanıtım videosu",
   mock: {
-    brand: "Sporcum",
+    brand: "Spor 7/24",
     menu: ["Panel", "Sporcular", "Gruplar", "Yoklama", "Tahsilat", "Raporlar"],
     pageTitle: "Sporcular",
     pageSub: "Bugünün yoklaması ve aktif sporcu listesi",
@@ -97,7 +98,7 @@ export const hero = {
 export const problem = {
   id: "sorun",
   title: "Excel, defter ve WhatsApp mesajları arasında kaybolmayın.",
-  sub: "Sahada geçen bir günün ardından kayıtlar dört ayrı yerde birikiyor. Sporcum hepsini tek bir yerde toplar.",
+  sub: "Sahada geçen bir günün ardından kayıtlar dört ayrı yerde birikiyor. Spor 7/24 hepsini tek bir yerde toplar.",
   items: [
     {
       icon: "wallet",
@@ -152,7 +153,7 @@ export const ai = {
   conversation: {
     parentLabel: "Veli",
     parent: "Merhaba, 8 yaş için basketbol var mı?",
-    assistantLabel: "Sporcum Asistan",
+    assistantLabel: "Spor 7/24 Asistan",
     assistant: "Merhaba! U9 grubumuz Salı–Perşembe 17:00'de. Deneme dersi ücretsiz.",
     note: "Örnek konuşma. Asistanın yanıtları kulübünüzün grup, saat ve süreç bilgilerine göre yapılandırılır.",
   },
@@ -360,11 +361,11 @@ export const privacy = {
   title: "Gizlilik ve KVKK Aydınlatma Metni",
   metaTitle: "Gizlilik ve KVKK Aydınlatma Metni",
   metaDescription:
-    "Sporcum (sporcum.app) gizlilik ve KVKK aydınlatma metni. Veri sorumlusu, işlenen veriler, çerezler ve KVKK kapsamındaki haklarınız.",
+    `${site.name} (${site.domain}) gizlilik ve KVKK aydınlatma metni. Veri sorumlusu, işlenen veriler, çerezler ve KVKK kapsamındaki haklarınız.`,
   updatedLabel: "Son güncelleme",
   updatedAt: "21 Ağustos 2026",
   intro:
-    "Bu metin, sporcum.app adresindeki tanıtım sitesinin ziyaretçilerine yöneliktir ve 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında hazırlanmıştır.",
+    `Bu metin, ${site.domain} adresindeki tanıtım sitesinin ziyaretçilerine yöneliktir ve 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında hazırlanmıştır.`,
   sections: [
     {
       id: "veri-sorumlusu",
@@ -429,7 +430,7 @@ export const privacy = {
       id: "basvuru",
       title: "Başvuru",
       paragraphs: [
-        "Haklarınıza ilişkin taleplerinizi info@sporcum.app adresine e-posta ile veya yukarıdaki şirket adresine yazılı olarak iletebilirsiniz. Başvurunuz, Kanun'da öngörülen süre içinde sonuçlandırılır.",
+        `Haklarınıza ilişkin taleplerinizi ${contact.email} adresine e-posta ile veya yukarıdaki şirket adresine yazılı olarak iletebilirsiniz. Başvurunuz, Kanun'da öngörülen süre içinde sonuçlandırılır.`,
       ],
     },
   ],
@@ -438,7 +439,7 @@ export const privacy = {
 
 export const footer = {
   tagline: "Spor okulları ve kulüpler için yapay zeka destekli yönetim platformu.",
-  copyright: `© ${new Date().getFullYear()} Sporcum. Tüm hakları saklıdır.`,
+  copyright: `© ${new Date().getFullYear()} ${site.name}. Tüm hakları saklıdır.`,
   linksTitle: "Bölümler",
   servicesTitle: "Hizmetler",
   contactTitle: "İletişim",

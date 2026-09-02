@@ -17,7 +17,7 @@ export default function Footer() {
             <a
               href="#top"
               className="inline-block text-green-800"
-              aria-label="Sporcum — sayfa başı"
+              aria-label={`${site.name} — sayfa başı`}
             >
               <Logo size={32} />
             </a>
