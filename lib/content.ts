@@ -24,8 +24,11 @@ export const contact = {
   /** Yalnızca WhatsApp bağlantısı için kullanılır; sayfada numara olarak gösterilmez. */
   whatsappNumber: "902822555170",
   email: "info@spor7-24.com",
-  instagramHandle: "sporcum.app",
-  instagramUrl: "https://www.instagram.com/sporcum.app/",
+  /** Instagram hesabı hazır olduğunda bu iki alanı doldurun; footer, kapanış
+   *  bölümü, Organization şeması ve llms.txt bağlantıyı kendiliğinden gösterir.
+   *  Boş bırakıldığında hiçbir yerde Instagram bağlantısı basılmaz. */
+  instagramHandle: "",
+  instagramUrl: "",
 } as const;
 
 /** WhatsApp'a giden hazır mesajlar — bölüm bazlı */

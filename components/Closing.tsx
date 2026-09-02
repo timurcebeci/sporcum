@@ -42,6 +42,7 @@ export default function Closing() {
             <IconMail size={19} />
             {contact.email}
           </a>
+{contact.instagramUrl ? (
           <a
             href={contact.instagramUrl}
             target="_blank"
@@ -51,6 +52,7 @@ export default function Closing() {
             <Icon name="instagram" size={19} />
             @{contact.instagramHandle}
           </a>
+          ) : null}
         </div>
       </div>
     </section>

@@ -74,6 +74,7 @@ export default function Footer() {
                 <IconMail size={17} />
                 {contact.email}
               </a>
+{contact.instagramUrl ? (
               <a
                 href={contact.instagramUrl}
                 target="_blank"
@@ -83,6 +84,7 @@ export default function Footer() {
                 <Icon name="instagram" size={17} />
                 @{contact.instagramHandle}
               </a>
+              ) : null}
               <WhatsAppCTA message={waMessages.header} variant="dark" size="sm" className="mt-1">
                 WhatsApp'tan yazın
               </WhatsAppCTA>

@@ -14,7 +14,7 @@ export const organizationLd = {
   description: site.longDescription,
   email: contact.email,
   areaServed: { "@type": "Country", name: "Türkiye" },
-  sameAs: [contact.instagramUrl],
+  ...(contact.instagramUrl ? { sameAs: [contact.instagramUrl] } : {}),
   contactPoint: [
     {
       "@type": "ContactPoint",

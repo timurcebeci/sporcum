@@ -51,7 +51,7 @@ export function GET() {
     "## İletişim",
     `- WhatsApp: https://wa.me/${contact.whatsappNumber}`,
     `- E-posta: ${contact.email}`,
-    `- Instagram: ${contact.instagramUrl}`,
+    ...(contact.instagramUrl ? [`- Instagram: ${contact.instagramUrl}`] : []),
     `- ${closing.title}`,
     "",
     "## Sayfalar",

@@ -54,6 +54,7 @@ yalnızca burayı düzenlemeniz yeterli.
 | Ön koşul metni | `prerequisite.lines` |
 | SSS soru ve cevapları | `faq.items` |
 | İletişim bilgileri (e-posta, WhatsApp numarası, Instagram) | `contact` |
+| Instagram bağlantısı | `contact.instagramHandle` + `instagramUrl` — boşken hiçbir yerde basılmaz |
 | Şirket bilgileri (unvan, VKN, vergi dairesi, adres) | `company` — yalnızca KVKK sayfasında |
 | Gizlilik / KVKK metni ve güncelleme tarihi | `privacy` |
 | Hizmet sayfalarının tüm içeriği | [lib/services.ts](lib/services.ts) |
