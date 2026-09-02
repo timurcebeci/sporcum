@@ -1,5 +1,5 @@
 import { services, servicesIndex } from "@/lib/services";
-import { ai, closing, company, contact, faq, growth, platform, prerequisite, pricing, privacy, site, steps } from "@/lib/content";
+import { ai, closing, contact, faq, growth, platform, prerequisite, pricing, privacy, site, steps } from "@/lib/content";
 
 /** Statik üretilir; sitemap gibi derleme anında dosyaya dönüşür. */
 export const dynamic = "force-static";
@@ -18,7 +18,6 @@ export function GET() {
     `> ${site.longDescription}`,
     "",
     `Alan adı: ${site.url} · Dil: Türkçe · Hedef kitle: Türkiye'deki spor okulu ve kulüp sahipleri`,
-    `Sağlayıcı: ${company.legalName} (${company.taxNumberLabel} ${company.taxNumber}, ${company.taxOffice}), ${company.addressLine}`,
     "",
     "## Yönetim platformu",
     ...platform.items.map((i) => `- ${i.title}: ${i.text}`),

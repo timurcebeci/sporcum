@@ -1,4 +1,4 @@
-import { company, contact, faq, pricing, privacy, site } from "./content";
+import { contact, faq, pricing, privacy, site } from "./content";
 
 /**
  * JSON-LD şemaları. FAQPage metinleri lib/content.ts içindeki SSS
@@ -10,18 +10,9 @@ export const organizationLd = {
   "@type": "Organization",
   "@id": `${site.url}/#organization`,
   name: site.name,
-  legalName: company.legalName,
   url: site.url,
   description: site.longDescription,
   email: contact.email,
-  taxID: company.taxNumber,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.street,
-    addressLocality: company.district,
-    addressRegion: company.city,
-    addressCountry: company.countryCode,
-  },
   areaServed: { "@type": "Country", name: "Türkiye" },
   sameAs: [contact.instagramUrl],
   contactPoint: [

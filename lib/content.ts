@@ -370,7 +370,7 @@ export const privacy = {
       id: "veri-sorumlusu",
       title: "Veri sorumlusu",
       paragraphs: [
-        "Kişisel verileriniz, veri sorumlusu sıfatıyla aşağıdaki şirket tarafından işlenir:",
+        `${site.name}, ${company.legalName} tarafından işletilen bir markadır. Kişisel verileriniz, veri sorumlusu sıfatıyla aşağıdaki şirket tarafından işlenir:`,
       ],
       company: true,
     },
@@ -442,6 +442,5 @@ export const footer = {
   linksTitle: "Bölümler",
   servicesTitle: "Hizmetler",
   contactTitle: "İletişim",
-  companyTitle: "Şirket",
   privacyLabel: "Gizlilik ve KVKK",
 } as const;

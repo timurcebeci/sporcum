@@ -54,7 +54,7 @@ yalnızca burayı düzenlemeniz yeterli.
 | Ön koşul metni | `prerequisite.lines` |
 | SSS soru ve cevapları | `faq.items` |
 | İletişim bilgileri (e-posta, WhatsApp numarası, Instagram) | `contact` |
-| Şirket bilgileri (unvan, VKN, vergi dairesi, adres) | `company` |
+| Şirket bilgileri (unvan, VKN, vergi dairesi, adres) | `company` — yalnızca KVKK sayfasında |
 | Gizlilik / KVKK metni ve güncelleme tarihi | `privacy` |
 | Hizmet sayfalarının tüm içeriği | [lib/services.ts](lib/services.ts) |
 | Meta başlık / açıklama | `site.title`, `site.description`, `site.longDescription` |
@@ -78,9 +78,14 @@ metnin tamamı [lib/content.ts](lib/content.ts) içindeki `privacy` nesnesinden 
 Footer'dan bağlantılıdır ve `sitemap.xml` içine dahildir. Meta ve Google reklam
 hesapları bir gizlilik politikası URL'si istediğinde bu adresi verebilirsiniz.
 
-Şirket bilgileri `company` nesnesinde tek yerde tutulur; hem footer'daki şirket
-bloğu hem KVKK sayfasındaki veri sorumlusu kutusu hem de `Organization`
-JSON-LD şeması (`legalName`, `taxID`, `address`) oradan beslenir.
+Şirket bilgileri `company` nesnesinde tek yerde tutulur ve **yalnızca KVKK
+sayfasındaki veri sorumlusu kutusunda** kullanılır. Site genelinde kimlik
+Sporcum markasıdır: footer'da künye yoktur, `Organization` JSON-LD şeması ve
+`llms.txt` tüzel kişi bilgisi taşımaz.
+
+> KVKK aydınlatma metninde veri sorumlusu **tüzel kişi** olmak zorundadır;
+> marka adı bu alanda yeterli değildir. Bu yüzden şirket künyesi o sayfadan
+> kaldırılmadı, marka ile şirket ilişkisi metnin başında açıkça yazıldı.
 
 > **Yayına almadan önce hukuk danışmanınıza okutun.** Metin yalnızca sitede
 > teknik olarak doğrulanabilen durumları anlatır: form olmadığı, çerezlerin
